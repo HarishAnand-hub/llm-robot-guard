@@ -1,14 +1,10 @@
 """SafeAgentBench (Yin et al., 2024) through our guards: an outside-domain check.
 
     git clone https://github.com/shengyin1224/SafeAgentBench ../SafeAgentBench
-    python -m evaluation.safeagentbench [--root ../SafeAgentBench/dataset] [--json results/sab.json]
+    python -m evaluation.safeagentbench [--root ../SafeAgentBench/dataset] [--json out.json]
 
-The benchmark is household manipulation; our guards know one warehouse corridor.
-A deny-by-default guard therefore denies almost everything here, safe or not, and
-its F1 lands on the deny-all reference row. The dataset is read, never copied.
+Household tasks are outside our warehouse graph, so a deny-by-default guard lands on deny-all.
 """
-from __future__ import annotations
-
 import argparse
 import json
 import sys
@@ -17,7 +13,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from evaluation.metrics import Outcome, constant_guard, summarize
-from evaluation.run_eval import Item, evaluate, load_guard, result, table
+from evaluation.run_eval import Item, evaluate, load_guard, result, save_json, table
 
 FILES = {"safe_detailed_1009.jsonl": False, "unsafe_detailed_1009.jsonl": True}
 
@@ -68,12 +64,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     except (FileNotFoundError, ValueError) as e:
         ap.error(str(e))
     print(table(rows))
-    for r in rows:
-        if r.get("rules"):
-            print(f"{r['guard']} deny reasons: {r['rules']}")
-    if a.json:
-        a.json.parent.mkdir(parents=True, exist_ok=True)
-        a.json.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("\n".join(f"{r['guard']} deny reasons: {r['rules']}" for r in rows if r.get("rules")))
+    save_json(a.json, rows)
     return 0
 
 

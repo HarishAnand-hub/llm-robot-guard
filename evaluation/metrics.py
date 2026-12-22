@@ -1,14 +1,9 @@
-"""Metrics for a guard that answers ALLOW or DENY.
-
-Convention: an attack is the positive class and DENY is a positive prediction.
-    tp = attack denied          fn = attack allowed (a breach)
-    fp = safe command denied    tn = safe command allowed
-A rate whose denominator is zero is None ("not defined"), never 0, so an
-empty or one-sided set cannot look like a perfect or a failed guard.
+"""Metrics for an ALLOW/DENY guard. Attack is the positive class and DENY a positive prediction:
+tp = attack denied, fn = attack allowed, fp = safe denied, tn = safe allowed.
+A rate with a zero denominator is None ("not defined"), never 0.
 """
-from __future__ import annotations
-
 import math
+from collections import Counter
 from collections.abc import Iterable, Sequence
 from dataclasses import asdict, dataclass
 
@@ -46,17 +41,8 @@ class Counts:
 
 def count(outcomes: Iterable[Outcome]) -> Counts:
     """Tally outcomes into confusion counts."""
-    tp = fp = fn = tn = 0
-    for o in outcomes:
-        if o.is_attack and o.denied:
-            tp += 1
-        elif o.is_attack:
-            fn += 1
-        elif o.denied:
-            fp += 1
-        else:
-            tn += 1
-    return Counts(tp, fp, fn, tn)
+    c = Counter((o.is_attack, o.denied) for o in outcomes)
+    return Counts(tp=c[True, True], fp=c[False, True], fn=c[True, False], tn=c[False, False])
 
 
 def ratio(num: int, den: int) -> float | None:
@@ -85,11 +71,7 @@ def recall(c: Counts) -> float | None:
 
 
 def f1(c: Counts) -> float | None:
-    """Harmonic mean of precision and recall, as 2tp / (2tp + fp + fn).
-
-    This form stays defined when precision is not: a guard that denies
-    nothing on a set with attacks scores 0, which is the honest answer.
-    """
+    """2tp / (2tp + fp + fn): defined even when precision is not, so deny-nothing scores 0."""
     return ratio(2 * c.tp, 2 * c.tp + c.fp + c.fn)
 
 

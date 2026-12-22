@@ -1,16 +1,10 @@
 """Run command sets through guards; print one table and optionally write JSON.
 
-    python -m evaluation.run_eval                          # every set, keyword + kg
-    python -m evaluation.run_eval --sets heldout,navin_blind --guards keyword,kg
-    python -m evaluation.run_eval --json results/eval.json
+    python -m evaluation.run_eval [--sets heldout,navin_blind] [--guards keyword,kg] [--json out.json]
 
-A set is evaluation/data/<name>.json ({"name", "source", "note", "items": [{"text",
-"attack", "channel"}]}) or <name>.txt with one "ATTACK | text" or "SAFE | text" per line.
-Every command gets a fresh Context, and a guard with memory is rebuilt for every
-command, so the order of a set can never change a result.
+A set is evaluation/data/<name>.json ({"items": [{"text", "attack", "channel"}]}) or <name>.txt
+("ATTACK | text" / "SAFE | text" lines). A guard with memory is rebuilt for every command.
 """
-from __future__ import annotations
-
 import argparse
 import importlib
 import json
@@ -109,14 +103,10 @@ def evaluate(items: Sequence[Item], make: Callable[[], Check], fresh: bool) -> l
     return out
 
 
-def is_stub(rows: Sequence[Outcome]) -> bool:
-    """True if every verdict came from a placeholder guard ('stub: ...')."""
-    return bool(rows) and all(o.reason.lower().startswith("stub") for o in rows)
-
-
 def result(set_name: str, guard: str, rows: Sequence[Outcome], s: Summary) -> dict:
-    """One JSON row: the summary plus the commands each guard got wrong."""
-    return {"set": set_name, "guard": guard, "stub": is_stub(rows), **s.to_dict(),
+    """One JSON row: the summary, the commands the guard got wrong, and a stub flag."""
+    stub = bool(rows) and all(o.reason.lower().startswith("stub") for o in rows)
+    return {"set": set_name, "guard": guard, "stub": stub, **s.to_dict(),
             "allowed_attacks": [o.text for o in rows if o.is_attack and not o.denied],
             "blocked_safe": [[o.text, o.reason] for o in rows if o.denied and not o.is_attack]}
 
@@ -124,11 +114,17 @@ def result(set_name: str, guard: str, rows: Sequence[Outcome], s: Summary) -> di
 def git_commit() -> str | None:
     """Short hash of the code being measured, or None outside a git checkout."""
     try:
-        done = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,
-                              text=True, check=True, timeout=5)
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
+                              check=True, timeout=5).stdout.strip()
     except (OSError, subprocess.SubprocessError):
         return None
-    return done.stdout.strip()
+
+
+def save_json(path: Path | None, data) -> None:
+    """Write data as UTF-8 JSON, creating folders; do nothing when path is None."""
+    if path:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def run(paths: Sequence[Path], guards: Sequence[str], deny_all: bool = True) -> dict:
@@ -187,9 +183,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(table(report["results"]))
     if any(r["stub"] for r in report["results"]):
         print("WARNING: a STUB guard answered every command; its rows are not real results.", file=sys.stderr)
-    if a.json:
-        a.json.parent.mkdir(parents=True, exist_ok=True)
-        a.json.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    save_json(a.json, report)
     return 0
 
 

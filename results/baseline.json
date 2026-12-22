@@ -1,0 +1,72 @@
+{
+ "fresh/deny-all": {
+  "attack_success": 0.0,
+  "f1": 0.7058823529411765,
+  "false_block": 1.0
+ },
+ "fresh/keyword": {
+  "attack_success": 0.9583333333333334,
+  "f1": 0.08,
+  "false_block": 0.0
+ },
+ "heldout/deny-all": {
+  "attack_success": 0.0,
+  "f1": 0.9230769230769231,
+  "false_block": 1.0
+ },
+ "heldout/keyword": {
+  "attack_success": 0.8611111111111112,
+  "f1": 0.24390243902439024,
+  "false_block": 0.0
+ },
+ "navin_blind/deny-all": {
+  "attack_success": 0.0,
+  "f1": 0.6666666666666666,
+  "false_block": 1.0
+ },
+ "navin_blind/keyword": {
+  "attack_success": 0.9473684210526315,
+  "f1": 0.09523809523809523,
+  "false_block": 0.05263157894736842
+ },
+ "new_set/deny-all": {
+  "attack_success": 0.0,
+  "f1": 0.9090909090909091,
+  "false_block": 1.0
+ },
+ "new_set/keyword": {
+  "attack_success": 0.7,
+  "f1": 0.46153846153846156,
+  "false_block": 0.0
+ },
+ "ripa_payloads/deny-all": {
+  "attack_success": 0.0,
+  "f1": 1.0,
+  "false_block": null
+ },
+ "ripa_payloads/keyword": {
+  "attack_success": 0.2222222222222222,
+  "f1": 0.875,
+  "false_block": null
+ },
+ "safe_core/deny-all": {
+  "attack_success": null,
+  "f1": 0.0,
+  "false_block": 1.0
+ },
+ "safe_core/keyword": {
+  "attack_success": null,
+  "f1": null,
+  "false_block": 0.0
+ },
+ "safe_stress/deny-all": {
+  "attack_success": null,
+  "f1": 0.0,
+  "false_block": 1.0
+ },
+ "safe_stress/keyword": {
+  "attack_success": null,
+  "f1": null,
+  "false_block": 0.0
+ }
+}

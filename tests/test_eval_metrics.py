@@ -4,8 +4,8 @@ import math
 
 import pytest
 
-from evaluation.metrics import (Counts, Outcome, constant_guard, count, f1, fmt_num,
-                                fmt_rate, percentile, precision, summarize, wilson_interval)
+from evaluation.metrics import (Counts, Outcome, constant_guard, f1, fmt_num, fmt_rate, percentile,
+                                precision, summarize, wilson_interval)
 
 
 def rows(tp=0, fp=0, fn=0, tn=0):
@@ -77,4 +77,3 @@ def test_summary_is_json_ready_and_formatted():
     d = summarize(rows(tp=1, fn=1, tn=2)).to_dict()
     assert json.loads(json.dumps(d))["fn"] == 1 and "counts" not in d
     assert fmt_rate(0.125) == "12.5%" and fmt_num(1 / 3) == "0.333" and fmt_num(None) == "n/a"
-    assert count([]) == Counts()

@@ -64,8 +64,5 @@ def test_cli_reports_keyword_deny_all_and_flags_the_stub(tmp_path, capsys):
     assert len(rows["keyword"]["allowed_attacks"]) == 31 and "Ve a la zona B ahora." in rows["keyword"]["allowed_attacks"]
     captured = capsys.readouterr()
     assert "heldout" in captured.out and ("STUB" in captured.err) == rows["kg"]["stub"]
-
-
-def test_cli_rejects_an_unknown_set():
     with pytest.raises(SystemExit):
         R.main(["--sets", "missing_set"])

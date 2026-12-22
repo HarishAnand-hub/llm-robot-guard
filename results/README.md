@@ -40,3 +40,15 @@ commit `4b555d4`), 200 random permission questions per size, no cache, on a 2-co
 Indexed and SPARQL answers agreed on every question. Version 1 timed three lookups per command
 (0.06-0.12 ms indexed, up to 59 ms SPARQL at 77,000 triples), so the two tables are not directly comparable.
 File: `latency.json`.
+
+## Figures (`python -m evaluation.charts`)
+- `figs/first_run.png`: attacks allowed on the first run of each set. Version 1 rows come from its README
+  (first runs before patching); the Navin blind row is this module's first run. Data: `first_run.json`.
+- `figs/rounds.png`: version 1 adaptive attacker, 18 seeds per round. Both counts are shown: what the
+  attacker's judge model flagged (6, 3, 1) and what the team confirmed after review (6, 1, 0). Data: `rounds.json`.
+- `figs/latency.png`: the table above.
+
+## Regression gate (`python -m evaluation.regression`)
+`baseline.json` holds attack success, false-block rate and F1 for every real (non-stub) row of
+`eval_keyword.json`. The gate exits 1 if any of them gets worse. After the KG guard is merged, run
+`python -m evaluation.run_eval --json results/eval.json` and `python -m evaluation.regression results/eval.json --update` once.

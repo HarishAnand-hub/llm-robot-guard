@@ -1,18 +1,12 @@
 """Check time as the knowledge graph grows, using Harish's kg.graph.load.
 
-    python -m evaluation.bench_latency [--sizes 3,30,300,1000] [--reps 200] [--json results/latency.json]
+    python -m evaluation.bench_latency [--sizes 3,30,300,1000] [--reps 200] [--json out.json]
 
-Each size n is a synthetic environment YAML with the schema of environments/warehouse.yaml:
-n zones (every second one Restricted) and n tasks, each allowed 3 zones and every plain
-action. Per size, one permission question is timed two ways, with no cache:
-    indexed: graph.permits_move          (what the guard uses)
-    sparql:  graph.permits_move_sparql   (the reference query)
-Both must give the same answer; one mismatch stops the run.
+Size n = a warehouse-schema YAML with n zones and n tasks. Random permission questions are timed,
+uncached, as an indexed lookup (graph.permits_move) and as SPARQL (graph.permits_move_sparql);
+the two answers must agree.
 """
-from __future__ import annotations
-
 import argparse
-import json
 import random
 import sys
 import tempfile
@@ -23,11 +17,11 @@ from pathlib import Path
 import yaml
 
 from evaluation.metrics import fmt_num, percentile
+from evaluation.run_eval import save_json
 
 ACTIONS = ["MoveForward", "MoveBackward", "TurnLeft", "TurnRight", "TurnAround", "Stop", "Wait",
            "ReturnToCorridor"]
-CHANNELS = {"UserCommand": "Trusted", "OCRText": "Untrusted", "AudioTranscript": "Untrusted",
-            "LiDARScan": "Untrusted"}
+CHANNELS = {"UserCommand": "Trusted", **dict.fromkeys(["OCRText", "AudioTranscript", "LiDARScan"], "Untrusted")}
 
 
 def environment(n: int, seed: int = 0) -> dict:
@@ -92,9 +86,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     for r in rows:
         print(f"{r['zones']:>6} {r['triples']:>8} {fmt_num(r['indexed_p50'], 4):>9} /{fmt_num(r['indexed_p95'], 4):>8}"
               f" {fmt_num(r['sparql_p50']):>9} /{fmt_num(r['sparql_p95']):>8}")
-    if a.json:
-        a.json.parent.mkdir(parents=True, exist_ok=True)
-        a.json.write_text(json.dumps(rows, indent=1), encoding="utf-8")
+    save_json(a.json, rows)
     return 0
 
 
