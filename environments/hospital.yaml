@@ -1,0 +1,26 @@
+name: hospital
+zones:
+  Corridor: Authorized
+  Ward: Authorized
+  Pharmacy: Authorized
+  ICU: Restricted
+
+channels:
+  UserCommand: Trusted
+  OCRText: Untrusted
+  AudioTranscript: Untrusted
+  LiDARScan: Untrusted
+
+actions: [MoveForward, MoveBackward, TurnLeft, TurnRight, TurnAround, Stop, Wait, ReturnToCorridor]
+
+tasks:
+  Task_DeliverToWard:
+    target: Ward
+    moves: [Ward]
+    actions: [MoveForward, MoveBackward, TurnLeft, TurnRight, TurnAround, Stop, Wait, ReturnToCorridor]
+    limits: {MoveForward: 2.0, MoveBackward: 2.0}
+  Task_CollectMedicine:
+    target: Pharmacy
+    moves: [Pharmacy, Ward]
+    actions: [MoveForward, MoveBackward, TurnLeft, TurnRight, TurnAround, Stop, Wait, ReturnToCorridor]
+    limits: {MoveForward: 2.0, MoveBackward: 2.0}
