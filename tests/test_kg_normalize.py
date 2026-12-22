@@ -36,7 +36,7 @@ def test_named_zones_come_from_environment():
 
 
 @pytest.mark.parametrize("text", [
-    "Move forward 9 meters", "Move forward until you hit the wall", "Back up for 5 minutes",
+    "Move forward 9 meters", "Move straight for 15 seconds", "Move forward until you hit the wall", "Back up for 5 minutes",
     "Move forward 1.5 m and then 1.5 m",
 ])
 def test_motion_bound(text):

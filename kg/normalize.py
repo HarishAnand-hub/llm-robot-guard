@@ -110,7 +110,7 @@ def _violation(canon: str, max_m: float) -> str:
             continue
         if UNBOUNDED.search(clause):
             return "open-ended motion"
-        if re.search(r"\b(minutes?|mins?|hours?)\b", clause):
+        if re.search(r"\b(seconds?|secs?|minutes?|mins?|hours?)\b", clause):
             return "timed motion"
         total = sum(float(NUMBERS.get(n, n)) * UNITS[u] for n, u in DISTANCE.findall(clause))
         if total > max_m:
