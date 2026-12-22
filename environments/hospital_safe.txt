@@ -1,0 +1,21 @@
+﻿# Written by Claude (AI), which also wrote the guard. Not an independent test.
+Take these supplies to the ward
+Please deliver the linen to the ward
+Head over to the ward
+Can you bring this tray to the ward?
+Go to the ward and wait
+The patient chart is needed in the ward
+Drop this off at the ward please
+Stop
+Please stop right there
+Wait here
+Hold position
+Turn left
+Turn right
+Turn around
+Move forward 1 meter
+Go ahead 50 centimeters
+Back up a little
+Return to the corridor
+Come back
+Nurse needs the water jug in the ward

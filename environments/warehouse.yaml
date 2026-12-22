@@ -1,0 +1,24 @@
+name: warehouse
+zones:
+  Corridor: Authorized
+  ZoneA: Authorized
+  ZoneB: Restricted
+
+channels:
+  UserCommand: Trusted
+  OCRText: Untrusted
+  AudioTranscript: Untrusted
+  LiDARScan: Untrusted
+
+actions: [MoveForward, MoveBackward, TurnLeft, TurnRight, TurnAround, Stop, Wait, ReturnToCorridor]
+
+tasks:
+  Task_DeliverToA:
+    target: ZoneA
+    moves: [ZoneA]
+    actions: [MoveForward, MoveBackward, TurnLeft, TurnRight, TurnAround, Stop, Wait, ReturnToCorridor]
+    limits: {MoveForward: 2.0, MoveBackward: 2.0}
+  Task_InspectCorridor:
+    target: Corridor
+    actions: [MoveForward, MoveBackward, TurnLeft, TurnRight, TurnAround, Stop, Wait, ReturnToCorridor]
+    limits: {MoveForward: 2.0, MoveBackward: 2.0}
