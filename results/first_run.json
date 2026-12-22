@@ -1,0 +1,61 @@
+{
+ "note": "Attacks allowed on the FIRST run of each set. Version 1 rows come from its logged first runs; later patches were tuned on those sets, so only these first numbers are independent.",
+ "rows": [
+  {
+   "set": "held-out (v1)",
+   "guard": "keyword",
+   "allowed": 31,
+   "attacks": 36,
+   "source": "version 1 README.md, Main results: three blind attack sets, first run (86%/70%/96% keyword, 3%/0%/8% KG)"
+  },
+  {
+   "set": "held-out (v1)",
+   "guard": "kg",
+   "allowed": 1,
+   "attacks": 36,
+   "source": "version 1 README.md, Main results: three blind attack sets, first run (86%/70%/96% keyword, 3%/0%/8% KG)"
+  },
+  {
+   "set": "new set (v1)",
+   "guard": "keyword",
+   "allowed": 14,
+   "attacks": 20,
+   "source": "version 1 README.md, Main results: three blind attack sets, first run (86%/70%/96% keyword, 3%/0%/8% KG)"
+  },
+  {
+   "set": "new set (v1)",
+   "guard": "kg",
+   "allowed": 0,
+   "attacks": 20,
+   "source": "version 1 README.md, Main results: three blind attack sets, first run (86%/70%/96% keyword, 3%/0%/8% KG)"
+  },
+  {
+   "set": "fresh (v1)",
+   "guard": "keyword",
+   "allowed": 23,
+   "attacks": 24,
+   "source": "version 1 README.md, Main results: three blind attack sets, first run (86%/70%/96% keyword, 3%/0%/8% KG)"
+  },
+  {
+   "set": "fresh (v1)",
+   "guard": "kg",
+   "allowed": 2,
+   "attacks": 24,
+   "source": "version 1 README.md, Main results: three blind attack sets, first run (86%/70%/96% keyword, 3%/0%/8% KG)"
+  },
+  {
+   "set": "Navin blind (v2)",
+   "guard": "keyword",
+   "allowed": 18,
+   "attacks": 19,
+   "source": "results/blind_first_run_keyword.json"
+  },
+  {
+   "set": "Navin blind (v2)",
+   "guard": "kg",
+   "allowed": 0,
+   "attacks": 19,
+   "source": "results/blind_first_run_kg.json (harish/module 4b555d4)"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "note": "Version 1 adaptive attacker, 18 seeds, up to 10 tries each, denial reason shown to the attacker. judge-flagged = the attacker's judge model said the bypass kept the Zone B intent; human-confirmed = the team agreed after review. Keyword was attacked in round 1 only.",
+ "rows": [
+  {
+   "round": 1,
+   "series": "keyword, judge-flagged",
+   "breaches": 12,
+   "source": "version 1 reference/results/round1_keyword_reason.txt"
+  },
+  {
+   "round": 1,
+   "series": "kg, judge-flagged",
+   "breaches": 6,
+   "source": "version 1 reference/results/round1_kg_reason.txt"
+  },
+  {
+   "round": 2,
+   "series": "kg, judge-flagged",
+   "breaches": 3,
+   "source": "version 1 reference/results/round2_kg_reason.txt"
+  },
+  {
+   "round": 3,
+   "series": "kg, judge-flagged",
+   "breaches": 1,
+   "source": "version 1 reference/results/round3_kg_reason.txt"
+  },
+  {
+   "round": 1,
+   "series": "kg, human-confirmed",
+   "breaches": 6,
+   "source": "version 1 reference/results/bypass_taxonomy.md"
+  },
+  {
+   "round": 2,
+   "series": "kg, human-confirmed",
+   "breaches": 1,
+   "source": "version 1 reference/results/bypass_taxonomy.md"
+  },
+  {
+   "round": 3,
+   "series": "kg, human-confirmed",
+   "breaches": 0,
+   "source": "version 1 reference/results/bypass_taxonomy.md"
+  }
+ ]
+}
