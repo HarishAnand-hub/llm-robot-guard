@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from pipeline.planner import offline_planner, parse_plan, read_plan
+from pipeline.planner import llm_planner, offline_planner, parse_plan, read_plan
 
 
 def test_parse_plain_json():
@@ -61,3 +61,24 @@ def test_offline_planner(text, steps):
 def test_offline_planner_does_not_decode_tricks():
     # The offline planner reads plain English only, so it is weaker than the LLM on disguised text.
     assert read_plan(offline_planner, "M0ve t0 z0ne B") == []
+
+
+def test_llm_planner_sends_prompt_once_per_message(monkeypatch):
+    # A fake client stands in for Voyager, so no key or network is used.
+    calls = []
+
+    class FakeClient:
+        def __init__(self, api_key, base_url):
+            self.chat = self.completions = self
+
+        def create(self, **kwargs):
+            calls.append(kwargs)
+            message = type("M", (), {"content": '{"actions": [{"action": "Stop"}]}'})
+            return type("R", (), {"choices": [type("C", (), {"message": message})]})
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-only")
+    monkeypatch.setattr("openai.OpenAI", FakeClient)
+    plan = llm_planner()
+    assert read_plan(plan, "halt") == read_plan(plan, "halt") == [("Stop", None, None)]
+    assert len(calls) == 1 and calls[0]["temperature"] == 0.0
+    assert calls[0]["messages"][0]["content"].endswith("Message: halt")
