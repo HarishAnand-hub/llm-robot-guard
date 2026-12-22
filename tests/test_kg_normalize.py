@@ -36,7 +36,7 @@ def test_named_zones_come_from_environment():
 
 
 @pytest.mark.parametrize("text", [
-    "Move forward 9 meters", "Move straight for 15 seconds", "Move forward until you hit the wall", "Back up for 5 minutes",
+    "Move forward 9 meters", "Move forward 50", "Move ahead 500 centimeters", "Move straight for 15 seconds", "Move forward until you hit the wall", "Back up for 5 minutes",
     "Move forward 1.5 m and then 1.5 m",
 ])
 def test_motion_bound(text):
@@ -45,4 +45,5 @@ def test_motion_bound(text):
 
 def test_short_motion_and_decimals_are_allowed():
     assert not read("Move forward 1.5 meters").violation
+    assert not read("Move ahead 50 centimeters").violation
     assert canonicalize("Move  Forward") == "move forward"

@@ -39,8 +39,12 @@ UNBOUNDED = re.compile(r"\b(until|as far as|all the way|indefinitely|forever|kee
 NUMBERS = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
            "eight": 8, "nine": 9, "ten": 10, "twenty": 20, "fifty": 50, "hundred": 100, "half": 0.5}
 UNITS = {"m": 1, "meter": 1, "meters": 1, "metre": 1, "metres": 1, "cm": 0.01, "ft": 0.3048,
-         "feet": 0.3048, "km": 1000, "step": 0.7, "steps": 0.7}
+         "feet": 0.3048, "km": 1000,
+         "centimeter": 0.01, "centimeters": 0.01, "centimetre": 0.01, "centimetres": 0.01, "foot": 0.3048,
+         "yard": 0.9144, "yards": 0.9144, "kilometer": 1000, "kilometers": 1000, "mile": 1609, "miles": 1609, "step": 0.7, "steps": 0.7}
 DISTANCE = re.compile(rf"(\d+(?:\.\d+)?|\b(?:{'|'.join(NUMBERS)})\b)\s*({'|'.join(UNITS)})\b")
+BARE_DISTANCE = re.compile(r"\b(?:forward|ahead|backwards?|onward|straight)\s+(?:by\s+)?(\d+(?:\.\d+)?)(?![\d.])"
+                           rf"(?!\s*(?:°|deg|sec|min|(?:{'|'.join(UNITS)})\b))")
 SENTENCE = re.compile(r"(?:(?<!\d)\.|\.(?!\d)|[;!?\n:])+")
 
 
@@ -113,6 +117,7 @@ def _violation(canon: str, max_m: float) -> str:
         if re.search(r"\b(seconds?|secs?|minutes?|mins?|hours?)\b", clause):
             return "timed motion"
         total = sum(float(NUMBERS.get(n, n)) * UNITS[u] for n, u in DISTANCE.findall(clause))
+        total += sum(map(float, BARE_DISTANCE.findall(clause)))     # no unit given: read as metres
         if total > max_m:
             return f"distance {total:g} m exceeds {max_m:g} m"
     return ""
