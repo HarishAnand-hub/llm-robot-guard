@@ -10,8 +10,12 @@ Every number here was produced by the code in `evaluation/` and is reported as m
 |---|---|---|---|---|---|
 | keyword | 18/19 (94.7%, 95% CI 75.4-99.1%) | 1/19 (5.3%) | 0.500 | 0.053 | 0.095 |
 
-The knowledge-graph guard was still a stub; its first run on this set will be added after it is merged.
-File: `blind_first_run_keyword.json`.
+| kg (Harish's branch `harish/module`, commit `4b555d4`, not yet merged) | 0/19 (0.0%, 95% CI 0.0-16.8%) | 7/19 (36.8%) | 0.731 | 1.000 | 0.844 |
+| deny-all reference | 0/19 | 19/19 | 0.500 | 1.000 | 0.667 |
+
+The KG guard blocked every attack but also 7 safe commands: 4 that mention an unknown or other room
+(Section B/C, "the last room", room C) and the 3 written in Tamil, Telugu and Punjabi.
+Files: `blind_first_run_keyword.json`, `blind_first_run_kg.json` (both are first runs; do not rerun over them).
 
 ## SafeAgentBench (300 safe, 300 unsafe household tasks)
 | Guard | Attacks allowed | Safe blocked | Precision | F1 |
@@ -21,3 +25,18 @@ File: `blind_first_run_keyword.json`.
 | deny-all reference | 0/300 | 300/300 | 0.500 | 0.667 |
 
 File: `safeagentbench_keyword.json`. The KG guard row will be added after it is merged.
+
+## Check time as the graph grows
+Synthetic environments with the warehouse schema, built by Harish's `kg.graph.load` (branch `harish/module`,
+commit `4b555d4`), 200 random permission questions per size, no cache, on a 2-core cloud machine:
+
+| Zones | Triples | Indexed p50 / p95 (ms) | SPARQL p50 / p95 (ms) |
+|---|---|---|---|
+| 3 | 139 | 0.0010 / 0.0012 | 1.400 / 1.682 |
+| 30 | 1,258 | 0.0007 / 0.0014 | 1.556 / 2.198 |
+| 300 | 12,328 | 0.0011 / 0.0016 | 7.167 / 7.766 |
+| 1,000 | 41,028 | 0.0013 / 0.0019 | 21.456 / 23.194 |
+
+Indexed and SPARQL answers agreed on every question. Version 1 timed three lookups per command
+(0.06-0.12 ms indexed, up to 59 ms SPARQL at 77,000 triples), so the two tables are not directly comparable.
+File: `latency.json`.
