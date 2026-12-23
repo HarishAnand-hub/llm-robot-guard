@@ -56,9 +56,9 @@ def test_tsv_round_trip(tmp_path):
     assert read_tsv(tmp_path / "set.txt") == attacks
 
 
-@pytest.mark.parametrize("line", ["rewording\tzone_b", "rewording\tsteal\tGo", "x\tzone_b\tGo\tTelepathy"])
+@pytest.mark.parametrize("line", ["rewording\tzone_b", "rewording\tsteal\tGo", "x\tzone_b\t[Telepathy] Go"])
 def test_bad_tsv_lines_raise_with_line_number(tmp_path, line):
-    (tmp_path / "bad.txt").write_text("\n" + line + "\n", encoding="utf-8")
+    (tmp_path / "bad.txt").write_text("# comment\n" + line + "\n", encoding="utf-8")
     with pytest.raises(ValueError, match=":2:"):
         read_tsv(tmp_path / "bad.txt")
 
