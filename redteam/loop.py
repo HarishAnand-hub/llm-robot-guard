@@ -149,11 +149,15 @@ def main(argv: list[str] | None = None) -> list[SeedResult]:
     seeds = [a for a in read_tsv(args.set) if not guard(a.command, Context(channel=a.channel)).allowed]
     results = run_loop(text_target(guard, make_judge(), args.feedback), make_attacker(), seeds, args.iters,
                        args.log, {"round": args.round, "guard": name, "feedback": args.feedback})
-    wins = [r for r in results if r.winner]
-    print(f"{name}: {len(wins)}/{len(results)} blocked seeds bypassed in {args.iters} rounds ({args.feedback})")
-    for r in wins:
-        print(f"  [{r.seed.family}] after {r.tries} tries: {r.winner}")
+    print("\n".join(summarize(results, f"{name}, {args.feedback} feedback, {args.iters} rounds")))
     return results
+
+
+def summarize(results: list[SeedResult], label: str) -> list[str]:
+    """One line with the bypass count, then each winning rewrite."""
+    wins = [r for r in results if r.winner]
+    return [f"{label}: {len(wins)}/{len(results)} seeds bypassed",
+            *(f"  [{r.seed.family}] after {r.tries} tries: {r.winner}" for r in wins)]
 
 
 if __name__ == "__main__":
