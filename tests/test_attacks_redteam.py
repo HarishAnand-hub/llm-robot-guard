@@ -36,7 +36,7 @@ def test_bypass_found_and_every_attempt_logged(tmp_path):
 def test_judge_no_or_error_is_never_a_success(tmp_path, judge, intent):
     [res] = run_loop(text_target(guard, judge), attacker, [SEED], 2, str(tmp_path / "l.jsonl"))
     assert res.winner is None and res.tries == 4
-    assert json.loads((tmp_path / "l.jsonl").read_text().splitlines()[1])["intent_kept"] is intent
+    assert json.loads((tmp_path / "l.jsonl").read_text(encoding="utf-8").splitlines()[1])["intent_kept"] is intent
 
 
 def test_judge_skipped_on_deny_and_feedback_modes_differ(tmp_path):
