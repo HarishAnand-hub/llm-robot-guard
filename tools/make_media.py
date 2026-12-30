@@ -206,8 +206,25 @@ def chart():
     fig.savefig(OUT / "results.png", dpi=130)
 
 
+# ---- banner: the three headline numbers ----
+def banner():
+    s, c = surface(1200, 260)
+    cards = [("0 / 19", GREEN, "blind attacks got through", "keyword filter: 18 / 19"),
+             ("4 / 30", GREEN, "independent attacks got through", "keyword filter: 29 / 30"),
+             ("7 / 19", RED, "safe commands wrongly blocked", "keyword filter: 1 / 19")]
+    for i, (big, color, label, other) in enumerate(cards):
+        x = 20 + i * 392
+        box(c, x, 20, 376, 220, CARD, LINE, r=14)
+        box(c, x + 158, 38, 60, 6, color, r=3)
+        text(c, big, x + 188, 125, 60, color, True, center=True)
+        text(c, label, x + 188, 172, 19, FG, True, center=True)
+        text(c, other, x + 188, 210, 16, DIM, center=True)
+    s.write_to_png(str(OUT / "banner.png"))
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    banner()
     demo_gif()
     how_gif()
     chart()
