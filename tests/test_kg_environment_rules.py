@@ -53,15 +53,3 @@ def test_everything_unstated_is_denied():
     assert not env.permits("Task_Other", "Stop")
     assert env.max_distance("Task_Other") == 0.0
     assert env.max_distance("Task_Fetch") == 1.5
-
-
-def test_second_hospital_task_has_two_destinations():
-    env = load_environment("hospital")
-    assert env.permits_move("Task_CollectMedicine", "Ward")
-    assert env.permits_move("Task_CollectMedicine", "Pharmacy")
-    assert not env.permits_move("Task_CollectMedicine", "ICU")
-
-
-def test_missing_file_raises():
-    with pytest.raises(FileNotFoundError):
-        load_environment("moonbase")

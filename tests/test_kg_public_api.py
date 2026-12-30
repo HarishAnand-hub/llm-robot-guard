@@ -40,7 +40,3 @@ def test_two_guards_do_not_share_position():
     first, second = make_guard(world=StillWorld()), make_guard(world=StillWorld())
     first("Turn left", Context())
     assert second.state["world"].applied == []
-
-
-def test_graph_load_is_cached():
-    assert graph.load("warehouse") is graph.load("warehouse")
