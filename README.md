@@ -4,7 +4,7 @@
 
 **The LLM can be fooled. The graph decides whether the robot moves.**
 
-![tests](https://github.com/HarishAnand-hub/robot-guard-semantic-defense/actions/workflows/ci.yml/badge.svg)
+![tests](https://github.com/HarishAnand-hub/llm-robot-guard/actions/workflows/ci.yml/badge.svg)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![RDF/OWL](https://img.shields.io/badge/knowledge%20graph-RDF%2FOWL-8A2BE2)
 ![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)
